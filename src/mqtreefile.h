@@ -143,27 +143,27 @@ public:
     int load(QString filename);
     int save(QString filename);
 
-    QString getFieldString(QString path, QString defaultValue = "");
+    QString getFieldString(QString path, QString defaultValue = "")  const;
     void setFieldString(QString path,QString v);
 
-    int8_t getFieldS8(QString path, int8_t defaultValue = 0);
+    int8_t getFieldS8(QString path, int8_t defaultValue = 0) const;
     void setFieldS8(QString path, int8_t v);
 
-    int32_t getFieldS32(QString path, int32_t defaultValue = 0);
+    int32_t getFieldS32(QString path, int32_t defaultValue = 0) const;
     void setFieldS32(QString path, int32_t v);
 
-    int64_t getFieldS64(QString path, int64_t defaultValue = 0);
+    int64_t getFieldS64(QString path, int64_t defaultValue = 0) const;
     void setFieldS64(QString path, int64_t v);
 
-    double getFieldDouble(QString path, double defaultValue = 0.0);
+    double getFieldDouble(QString path, double defaultValue = 0.0) const;
     void setFieldDouble(QString path, double v);
 
     void setFieldBuffer(QString path, const void *v, int length);
-    int getFieldBuffer(QString path, char **v, int *length);
+    int getFieldBuffer(QString path, char **v, int *length) const;
 
 
 
-    MQTreeFileEntryNode *getField(QString path);
+    MQTreeFileEntryNode *getField(QString path) const;
     QVector<MQTreeFileNode*> getChildren(QString path);
 
     MQTreeFileEntryNode *createNode(QString path);

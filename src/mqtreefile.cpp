@@ -335,7 +335,7 @@ QVector<MQTreeFileNode*> MQTreeFile::getChildren(QString path)
 }
 
 
-MQTreeFileEntryNode *MQTreeFile::getField(QString path)
+MQTreeFileEntryNode *MQTreeFile::getField(QString path) const
 {
     int startPos = 1;
     int pos;
@@ -560,7 +560,7 @@ MQTreeFileNode* MQTreeFile::loadTree(GenericFile* fd)
     return node_;
 }
 
-QString MQTreeFile::getFieldString(QString path, QString defaultValue)
+QString MQTreeFile::getFieldString(QString path, QString defaultValue) const
 {
     QString v = defaultValue;
     MQTreeFileEntryNode *node = getField(path);
@@ -585,7 +585,7 @@ void MQTreeFile::setFieldString(QString path,QString v)
  * @brief Returns a S8 field.
  * @param path      The path to the field (Eg: "/a_dir/field")
  */
-int8_t MQTreeFile::getFieldS8(QString path, int8_t defaultValue)
+int8_t MQTreeFile::getFieldS8(QString path, int8_t defaultValue) const
 {
     int8_t v = defaultValue;
     MQTreeFileEntryNode *node = getField(path);
@@ -611,7 +611,7 @@ void MQTreeFile::setFieldS8(QString path, int8_t v)
  * @brief Returns a S32 field.
  * @param path      The path to the field (Eg: "/a_dir/field")
  */
-int32_t MQTreeFile::getFieldS32(QString path, int32_t defaultValue)
+int32_t MQTreeFile::getFieldS32(QString path, int32_t defaultValue) const
 {
     int32_t v = defaultValue;
     MQTreeFileEntryNode *node = getField(path);
@@ -635,7 +635,7 @@ void MQTreeFile::setFieldS32(QString path, int32_t v)
  * @brief Returns a S64 field.
  * @param path      The path to the field (Eg: "/a_dir/field")
  */
-int64_t MQTreeFile::getFieldS64(QString path, int64_t defaultValue)
+int64_t MQTreeFile::getFieldS64(QString path, int64_t defaultValue) const
 {
     int64_t v = defaultValue;
     MQTreeFileEntryNode *node = getField(path);
@@ -659,7 +659,7 @@ void MQTreeFile::setFieldS64(QString path, int64_t v)
  * @brief Returns a S32 field.
  * @param path      The path to the field (Eg: "/a_dir/field")
  */
-int MQTreeFile::getFieldBuffer(QString path, char **v, int *length)
+int MQTreeFile::getFieldBuffer(QString path, char **v, int *length) const
 {
     MQTreeFileEntryNode *node = getField(path);
     assert(v != nullptr);
@@ -682,7 +682,7 @@ void MQTreeFile::setFieldBuffer(QString path, const void *v, int length)
 }
 
 
-double MQTreeFile::getFieldDouble(QString path, double defaultValue)
+double MQTreeFile::getFieldDouble(QString path, double defaultValue) const
 {
     double v = defaultValue;
     MQTreeFileEntryNode *node = getField(path);
